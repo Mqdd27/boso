@@ -13,5 +13,6 @@
 		"playwright.shots.config.ts",
 		"e2e",
 		"scripts"
-	]
+	],
+	"exclude": ["src/service-worker"]
 }
