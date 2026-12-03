@@ -140,33 +140,6 @@ items:
   author: atitarev
   source_ref: tatoeba:13218449
   review: needs_review
-- id: ko.s.t8365170
-  type: sentence
-  text: 난 그걸 먹지 말았어야 했어.
-  roman: nan geugeol meokji marasseoya haesseo.
-  tokens:
-  - 난
-  - 그걸
-  - 먹지
-  - 말았어야
-  - 했어
-  gloss:
-    en: I shouldn't've eaten that.
-    id: Harusnya aku nggak makan itu.
-  gloss_sources:
-    en:
-      source: tatoeba
-      license: CC BY 2.0 FR
-      author: CK
-      source_ref: tatoeba:8364869
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: Eunhee
-  source_ref: tatoeba:8365170
-  review: needs_review
 - id: ko.s.t10587712
   type: sentence
   text: 나는 먹는다.

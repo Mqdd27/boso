@@ -200,6 +200,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 그녀는
+    gloss:
+      en: she, her
+      id: dia, ia (wanita)
   source: tatoeba
   license: CC BY 2.0 FR
   author: rainbow4us
@@ -224,6 +229,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 격려하던
+    gloss:
+      en: encourage, cheer
+      id: mendorong, mendukung
   source: tatoeba
   license: CC BY 2.0 FR
   author: Eunhee

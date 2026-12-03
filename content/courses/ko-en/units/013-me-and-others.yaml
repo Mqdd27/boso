@@ -162,6 +162,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 피폐해질
+    gloss:
+      en: weaken, devastate
+      id: letih, lemah
   source: tatoeba
   license: CC BY 2.0 FR
   author: Eunhee
@@ -219,6 +224,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 포기하지
+    gloss:
+      en: give up
+      id: menyerah, putus asa
   source: tatoeba
   license: CC BY 2.0 FR
   author: yesjustryan

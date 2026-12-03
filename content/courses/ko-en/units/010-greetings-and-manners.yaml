@@ -246,6 +246,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 도전해보고
+    gloss:
+      en: be defiant, challenge
+      id: menantang, menentang
   source: tatoeba
   license: CC BY 2.0 FR
   author: intertime

@@ -115,6 +115,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 곱하기
+    gloss:
+      en: multiply
+      id: mengalikan
   source: tatoeba
   license: CC BY 2.0 FR
   author: intertime
@@ -195,6 +200,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 더하면
+    gloss:
+      en: add, increase
+      id: menambah
   source: krdict
   license: CC BY-SA 2.0 KR
   source_ref: krdict:31648#1/1
@@ -218,6 +228,11 @@ items:
     id:
       source: boso
       license: CC BY-SA 4.0
+  hints:
+  - token: 곱하면
+    gloss:
+      en: multiply
+      id: mengalikan
   source: krdict
   license: CC BY-SA 2.0 KR
   source_ref: krdict:58123#1/1

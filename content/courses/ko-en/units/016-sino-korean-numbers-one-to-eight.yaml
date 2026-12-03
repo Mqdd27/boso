@@ -117,32 +117,6 @@ items:
   author: atitarev
   source_ref: tatoeba:13228488
   review: needs_review
-- id: ko.s.t1533087
-  type: sentence
-  text: 이 씨디들은 내 꺼야.
-  roman: i ssidideureun nae kkeoya.
-  tokens:
-  - 이
-  - 씨디들은
-  - 내
-  - 꺼야
-  gloss:
-    en: Those are my CDs.
-    id: CD-CD ini punyaku.
-  gloss_sources:
-    en:
-      source: tatoeba
-      license: CC BY 2.0 FR
-      author: CK
-      source_ref: tatoeba:67003
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: mysonhs
-  source_ref: tatoeba:1533087
-  review: needs_review
 - id: ko.s.t1870364
   type: sentence
   text: 이 책은 내 것입니다.

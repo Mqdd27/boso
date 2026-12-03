@@ -186,32 +186,6 @@ items:
   author: intertime
   source_ref: tatoeba:11105345
   review: needs_review
-- id: ko.s.t4751779
-  type: sentence
-  text: 내가 외동이었으면 좋았을 텐데.
-  roman: naega oedongieosseumyeon joasseul tende.
-  tokens:
-  - 내가
-  - 외동이었으면
-  - 좋았을
-  - 텐데
-  gloss:
-    en: I wish I were an only child.
-    id: Andai aku anak tunggal.
-  gloss_sources:
-    en:
-      source: tatoeba
-      license: CC BY 2.0 FR
-      author: WestofEden
-      source_ref: tatoeba:3054089
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: kimhkng
-  source_ref: tatoeba:4751779
-  review: needs_review
 - id: ko.s.t13755061
   type: sentence
   text: 좋아, 뭐 해야 할지 얘기해보자.
