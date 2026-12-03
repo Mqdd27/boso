@@ -80,6 +80,8 @@ class Summary:
     coverage: dict[int, list[Counter]] = field(default_factory=dict)  # max_unknown → per unit
     added: dict[str, list[str]] = field(default_factory=dict)  # unit file → new item IDs
     translated: int = 0
+    hinted: list[str] = field(default_factory=list)  # older sentences that got their hint
+    unhinted: list[str] = field(default_factory=list)  # a new word with no gloss to hint
 
 
 @cache
@@ -139,6 +141,16 @@ def known_words(items: list[dict], pos: dict[str, str]) -> set[tuple[str, str]]:
     return out
 
 
+def taught(units: list[dict], pos: dict[str, str]) -> tuple[list[set], list[set]]:
+    """Per unit: the words it teaches, and every word known by its end."""
+    own = [known_words([i for i in u["items"] if i["type"] == "word"], pos) for u in units]
+    known, so_far = [], set()
+    for words in own:
+        so_far = so_far | words
+        known.append(so_far)
+    return own, known
+
+
 def place(
     candidates: list[Candidate],
     units: list[dict],
@@ -148,11 +160,7 @@ def place(
     pos: dict[str, str] | None = None,
 ) -> list[Placed]:
     """Each candidate in the earliest unit it fits, or nowhere."""
-    own = [known_words([i for i in u["items"] if i["type"] == "word"], pos or {}) for u in units]
-    known, so_far = [], set()
-    for words in own:
-        so_far = so_far | words
-        known.append(so_far)
+    own, known = taught(units, pos or {})
     out = []
     for c in candidates:
         if not 2 <= len(eojeols(c.text)) <= max_eojeol:
@@ -297,18 +305,36 @@ def _credit(found: dict | None) -> dict:
     }
 
 
-def to_item(p: Placed, t: Translation | None, glosses: dict[tuple[str, str], dict]) -> dict:
-    c = p.candidate
-    words = eojeols(c.text)
-    hints = []
-    for lem, cls in p.unknown:
+def hints(text: str, a: Analysis, unknown, glosses: dict[tuple[str, str], dict]) -> list[dict]:
+    """A gloss for each new word, so the player can introduce it before the exercise."""
+    words, out = eojeols(text), []
+    for lem, cls in unknown:
         # 더하면 is 더하다 (to add), not 더 (more): look derived words up whole, or give no hint.
-        derived = lem in p.analysis.derived
+        derived = lem in a.derived
         g = glosses.get((lem + "하다", "V")) if derived else glosses.get((lem, cls))
-        word = next(w for x, c, w in p.analysis.lemmas if (x, c) == (lem, cls))
+        word = next(w for x, c, w in a.lemmas if (x, c) == (lem, cls))
         token = re.sub(r"^[^\w]+|[^\w]+$", "", words[word])
         if g and token:
-            hints.append({"token": token, "gloss": g})
+            out.append({"token": token, "gloss": dict(g)})
+    return out
+
+
+def unhinted(units: list[dict], pos: dict[str, str]) -> list[tuple[int, dict, list]]:
+    """(unit, sentence, new words) for sentences with a new word but no hints."""
+    _, known = taught(units, pos)
+    out = []
+    for k, u in enumerate(units):
+        for i in u["items"]:
+            if i["type"] == "sentence" and not i.get("hints"):
+                lemmas = {(lem, c) for lem, c, _ in analyze(i["text"]).lemmas}
+                if unknown := sorted(lemmas - known[k]):
+                    out.append((k, i, unknown))
+    return out
+
+
+def to_item(p: Placed, t: Translation | None, glosses: dict[tuple[str, str], dict]) -> dict:
+    c = p.candidate
+    hs = hints(c.text, p.analysis, p.unknown, glosses)
     item = {
         "id": c.id,
         "type": "sentence",
@@ -321,8 +347,8 @@ def to_item(p: Placed, t: Translation | None, glosses: dict[tuple[str, str], dic
         },
         "gloss_sources": {"en": _credit(c.en), "id": _credit(c.ind)},
     }
-    if hints:
-        item["hints"] = hints
+    if hs:
+        item["hints"] = hs
     item |= {"source": c.source, "license": c.license}
     if c.author:
         item["author"] = c.author
@@ -332,10 +358,10 @@ def to_item(p: Placed, t: Translation | None, glosses: dict[tuple[str, str], dic
 def hint_glosses(entries: list[krdict.KrdictEntry]) -> dict[tuple[str, str], dict]:
     """(word, class) → {en, id} of its first sense with an English gloss.
 
-    Homographs of the same class: the entry with the most senses (the common, basic one), as in
-    build.select_pool."""
+    Homographs of the same class: a 초급 entry first, then the one with the most senses (the
+    common, basic one), as in build.select_pool."""
     out: dict[tuple[str, str], dict] = {}
-    for e in sorted(entries, key=lambda e: (-len(e.senses), e.target_code)):
+    for e in sorted(entries, key=lambda e: (e.grade != "초급", -len(e.senses), e.target_code)):
         sense = next((s for s in e.senses if s.en), None)
         key = (e.word, KRDICT_CLASSES.get(e.pos, ""))
         if sense and key not in out:
@@ -347,12 +373,12 @@ def load_sources(cache_dir: Path = CACHE):
     zip_path = fetch.check("krdict")
     digest = fetch.sha256(zip_path)[:16]
     examples = krdict.load_examples(zip_path, cache_dir / f"krdict-examples-{digest}.json")
-    beginner, _ = krdict.load_beginner(zip_path, cache_dir / f"krdict-{digest}.json")
+    entries = krdict.load_glossed(zip_path, cache_dir / f"krdict-words-{digest}.json")
     files = {
         Path(r).name.split(".")[0]: fetch.check(fetch.tatoeba_key(r)) for r in fetch.TATOEBA_FILES
     }
     pairs, stats = tatoeba.load(files)
-    return tatoeba_candidates(pairs) + krdict_candidates(examples), beginner, stats, len(examples)
+    return tatoeba_candidates(pairs) + krdict_candidates(examples), entries, stats, len(examples)
 
 
 def coverage(placed: list[Placed], n_units: int) -> list[Counter]:
@@ -400,6 +426,11 @@ def generate(
         summary.coverage[n] = coverage(placed_n, len(vocab_units))
     placed = place(candidates, vocab_units, max_unknown, min_known_ratio, max_eojeol, pos)
 
+    glosses = hint_glosses(beginner)
+    # A new word the player can't introduce (no gloss) would be a guess, so skip that sentence.
+    placed = [p for p in placed if len(hints(p.candidate.text, p.analysis, p.unknown, glosses))
+              == len(p.unknown)]  # fmt: skip
+    missing = unhinted(vocab_units, pos)
     chosen = select(placed, per_unit, vocab_units)
     new = [p for ps in chosen.values() for p in ps]
     if dry_run:
@@ -410,15 +441,38 @@ def generate(
 
     trans = translate([p.candidate for p in new], run, cache_dir)
     summary.translated = len(trans)
-    glosses = hint_glosses(beginner)
     hs = overrides.load_hints(course_dir)
     by_entry = {e.target_code: e for e in beginner}
     fix = lambda item: overrides.apply_hints(hs, item, by_entry)[0]  # noqa: E731
+    changed = set()
+    # Older sentences with a new word but no hint: add the hint (never to reviewed ones).
+    for k, item, unknown in missing:
+        found = hints(item["text"], analyze(item["text"]), unknown, glosses)
+        if found and item["review"] != "reviewed":
+            unit_items = vocab[k][1]["items"]
+            n = unit_items.index(item)
+            unit_items[n] = fix(_with_hints(item, found))
+            summary.hinted.append(item["id"])
+            changed.add(k)
+        else:
+            summary.unhinted.append(item["id"])
     for k, ps in sorted(chosen.items()):
         if not ps:
             continue
         rel, unit = vocab[k]
         unit["items"] += [fix(to_item(p, trans.get(p.candidate.id), glosses)) for p in ps]
-        dump_yaml(unit, course_dir / rel)
         summary.added[rel] = [p.candidate.id for p in ps]
+        changed.add(k)
+    for k in sorted(changed):
+        dump_yaml(vocab[k][1], course_dir / vocab[k][0])
     return summary
+
+
+def _with_hints(item: dict, found: list[dict]) -> dict:
+    """`hints` in its schema place, after `gloss_sources`."""
+    out = {}
+    for key, value in item.items():
+        out[key] = value
+        if key == "gloss_sources":
+            out["hints"] = found
+    return out if "hints" in out else {**item, "hints": found}

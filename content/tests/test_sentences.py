@@ -270,3 +270,32 @@ def test_schema_accepts_sentence_credits_and_rejects_bad_ones():
     assert check({**item, "gloss_sources": {"fr": {"source": "x", "license": "y"}}}, "item", "i")
     assert check({**item, "gloss_sources": {"en": {"source": "x"}}}, "item", "i")
     assert check({**item, "hints": [{"token": "밥"}]}, "item", "i")
+
+
+def test_generate_hints_older_sentences_and_skips_unglossed_new_words(tmp_path):
+    course = _course(tmp_path)
+    rel = course / "units/012-u.yaml"
+    unit = yaml.safe_load(rel.read_text(encoding="utf-8"))
+    old = {"id": "ko.s.t5", "type": "sentence", "text": "물을 마셨다.",
+           "roman": "mureul masyeotda.", "tokens": ["물을", "마셨다"],
+           "gloss": {"en": "I drank water."},
+           "gloss_sources": {"en": {"source": "boso", "license": "CC BY-SA 4.0"}},
+           "source": "tatoeba", "license": tatoeba.CC_BY, "author": "minsu",
+           "source_ref": "tatoeba:5", "review": "needs_review"}  # fmt: skip
+    unit["items"].append(old)
+    rel.write_text(yaml.safe_dump(unit, allow_unicode=True), encoding="utf-8")
+    pour = tatoeba.Sentence(60, "Pour water.", "anna", tatoeba.CC_BY)
+    pairs = [tatoeba.Pair(tatoeba.Sentence(6, "물을 붓다.", "minsu", tatoeba.CC_BY), pour, None)]
+    entries = [
+        _entry(20279, "밥", "명사", "rice"),
+        _entry(34869, "먹다", "동사", "eat"),
+        _entry(29602, "물", "명사", "water"),
+        _entry(7, "마시다", "동사", "drink").model_copy(update={"grade": "중급"}),
+    ]
+    src = (sentences.tatoeba_candidates(pairs), entries, {}, 0)
+    s = sentences.generate("ko-en", min_known_ratio=0.5, courses=tmp_path, sources=src,
+                           run=lambda p: "", cache_dir=tmp_path / "llm")  # fmt: skip
+    assert s.added == {} and s.hinted == ["ko.s.t5"]  # 붓다 has no gloss: not placed
+    errors, units = validate_course_dir(course)
+    assert errors == []
+    assert units[2]["items"][1]["hints"] == [{"token": "마셨다", "gloss": {"en": "drink"}}]

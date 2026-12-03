@@ -133,6 +133,10 @@ def cmd_sentences(args: argparse.Namespace) -> int:
         print(f"{verb} {len(ids)} to {rel}: {', '.join(ids)}")
     if not args.dry_run:
         print(f"translations from claude -p: {s.translated}")
+    if getattr(s, "hinted", None):
+        print(f"hints added to {len(s.hinted)} older sentences: {', '.join(s.hinted)}")
+    if getattr(s, "unhinted", None):
+        print(f"new word with no krdict gloss to hint: {', '.join(s.unhinted)}")
     return 0
 
 

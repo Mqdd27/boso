@@ -126,6 +126,19 @@ def load_beginner(zip_path: Path, cache: Path | None = None) -> tuple[list[Krdic
     return beginner, total
 
 
+def load_glossed(zip_path: Path, cache: Path | None = None) -> list[KrdictEntry]:
+    """Words of every grade with an English gloss: sentence hints for words past 초급.
+
+    Only 단어: idioms share their head word's target_code (보다 → 보는 눈이 있다)."""
+    if cache and cache.is_file():
+        return [KrdictEntry.model_validate(e) for e in json.loads(cache.read_text("utf-8"))]
+    out = [e for e in iter_entries(zip_path) if e.unit == "단어" and any(s.en for s in e.senses)]
+    if cache:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps([e.model_dump() for e in out], ensure_ascii=False), "utf-8")
+    return out
+
+
 def vocabulary_candidates(entries: list[KrdictEntry]) -> tuple[list[KrdictEntry], Counter]:
     """Single words with a real part of speech and an English gloss on the first sense."""
     stats: Counter = Counter(beginner=len(entries))
