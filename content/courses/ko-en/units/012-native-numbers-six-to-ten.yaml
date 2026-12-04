@@ -59,6 +59,28 @@ items:
   license: CC BY-SA 2.0 KR
   source_ref: krdict:67805#1
   review: needs_review
+- id: ko.w.sal
+  type: word
+  text: 살
+  roman: sal
+  gloss:
+    en: years old
+    id: tahun
+  source: krdict
+  license: CC BY-SA 2.0 KR
+  source_ref: krdict:67887#1
+  review: needs_review
+- id: ko.w.si
+  type: word
+  text: 시
+  roman: si
+  gloss:
+    en: o'clock
+    id: jam, pukul
+  source: krdict
+  license: CC BY-SA 2.0 KR
+  source_ref: krdict:65108#1
+  review: needs_review
 - id: ko.s.t13132002
   type: sentence
   text: 일곱 살이에요.

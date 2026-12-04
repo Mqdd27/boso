@@ -70,29 +70,27 @@ items:
   license: CC BY-SA 2.0 KR
   source_ref: krdict:64558#1
   review: needs_review
-- id: ko.s.t5339280
-  type: sentence
-  text: 일년은 십이개월이다.
-  roman: illyeoneun sibigaeworida.
-  tokens:
-  - 일년은
-  - 십이개월이다
+- id: ko.w.bun
+  type: word
+  text: 분
+  roman: bun
   gloss:
-    en: A year has twelve months.
-    id: Satu tahun ada dua belas bulan.
-  gloss_sources:
-    en:
-      source: tatoeba
-      license: CC BY 2.0 FR
-      author: CM
-      source_ref: tatoeba:73060
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: Sudajaengi
-  source_ref: tatoeba:5339280
+    en: minute
+    id: menit
+  source: krdict
+  license: CC BY-SA 2.0 KR
+  source_ref: krdict:70891#1
+  review: needs_review
+- id: ko.w.cho
+  type: word
+  text: 초
+  roman: cho
+  gloss:
+    en: second
+    id: detik
+  source: krdict
+  license: CC BY-SA 2.0 KR
+  source_ref: krdict:72124#1
   review: needs_review
 - id: ko.s.t11106559
   type: sentence
@@ -124,38 +122,6 @@ items:
   license: CC BY 2.0 FR
   author: intertime
   source_ref: tatoeba:11106559
-  review: needs_review
-- id: ko.s.t2834030
-  type: sentence
-  text: 할아버지가 팔십 구 세 돼셨어요.
-  roman: harabeojiga palsip gu se dwaesyeosseoyo.
-  tokens:
-  - 할아버지가
-  - 팔십
-  - 구
-  - 세
-  - 돼셨어요
-  gloss:
-    en: My grandfather turned 89 years old.
-    id: Kakek saya sudah berumur delapan puluh sembilan tahun.
-  gloss_sources:
-    en:
-      source: tatoeba
-      license: CC BY 2.0 FR
-      author: CS
-      source_ref: tatoeba:2833862
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  hints:
-  - token: 돼셨어요
-    gloss:
-      en: become
-      id: menjadi
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: 0ni
-  source_ref: tatoeba:2834030
   review: needs_review
 - id: ko.s.t2749691
   type: sentence
