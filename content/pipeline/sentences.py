@@ -27,7 +27,7 @@ from pipeline.nlp.ko import romanize
 
 # Content morphemes by word class, so homographs don't match: 일 "one" (NR) is not 일 "work" (NNG).
 CLASSES = {
-    "NNG": "N", "NNP": "N", "NP": "N", "XR": "N",
+    "NNG": "N", "NNP": "N", "NNB": "N", "NP": "N", "XR": "N",
     "NR": "D", "MM": "D",  # numerals and determiners: 일, 한, 이 (this)
     "VV": "V", "VA": "V",
     "MAG": "A",

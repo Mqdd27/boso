@@ -147,35 +147,6 @@ items:
   author: rainbow4us
   source_ref: tatoeba:4965204
   review: needs_review
-- id: ko.s.t10587632
-  type: sentence
-  text: 둘 중 하나는 스파이다.
-  roman: dul jung hananeun seupaida.
-  tokens:
-  - 둘
-  - 중
-  - 하나는
-  - 스파이다
-  gloss:
-    en: One of the two is a spy.
-    id: Salah satu dari mereka berdua adalah mata-mata.
-  gloss_sources:
-    en:
-      source: boso
-      license: CC BY-SA 4.0
-    id:
-      source: boso
-      license: CC BY-SA 4.0
-  hints:
-  - token: 스파이다
-    gloss:
-      en: spy
-      id: mata-mata
-  source: tatoeba
-  license: CC BY 2.0 FR
-  author: ssuss32
-  source_ref: tatoeba:10587632
-  review: needs_review
 - id: ko.s.k34869-1-1
   type: sentence
   text: 셋에서 둘을 빼면 하나이다.

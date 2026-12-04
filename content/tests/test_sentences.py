@@ -77,6 +77,8 @@ def test_analyze_uses_dictionary_forms_and_word_classes():
     assert a.total == 8  # particles and endings count, the full stop doesn't
     assert ("일", "D") in {(lem, c) for lem, c, _ in sentences.analyze("일 년").lemmas}
     assert ("일", "N") in {(lem, c) for lem, c, _ in sentences.analyze("나 일해").lemmas}
+    # dependent nouns are words too: 중 "among" must be taught before 둘 중 하나는 스파이다
+    assert ("중", "N") in {(lem, c) for lem, c, _ in sentences.analyze("둘 중 하나").lemmas}
     assert sentences.analyze("1887년에 왔다").foreign
     assert "더" in sentences.analyze("십에 십을 더하면 이십이다.").derived
 
