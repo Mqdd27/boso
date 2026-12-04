@@ -234,3 +234,22 @@ items:
   author: yesjustryan
   source_ref: tatoeba:7851105
   review: needs_review
+grammar:
+- id: ko.g.geot
+  body:
+    en: '것 (geot) means "thing". After a person it means "theirs": 제 것 (je geot) = mine. In speech it
+      is often shortened to 거 (geo).'
+    id: '것 (geot) berarti "benda, hal". Setelah orang, artinya "milik": 제 것 (je geot) = milik saya. Dalam
+      percakapan sering disingkat jadi 거 (geo).'
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review
+- id: ko.g.l-geoya
+  body:
+    en: 'Verb stem + -(으)ㄹ 거야 (geoya) or -(으)ㄹ 것이다 (geosida) talks about the future: "will, going to".
+      포기하지 않을 것이다 = I''m not going to give up. 꺼야 is a common casual spelling of 거야.'
+    id: 'Kata kerja + -(으)ㄹ 거야 (geoya) atau -(으)ㄹ 것이다 (geosida) menyatakan masa depan: "akan". 포기하지 않을
+      것이다 = saya tidak akan menyerah. 꺼야 adalah ejaan santai yang umum untuk 거야.'
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review

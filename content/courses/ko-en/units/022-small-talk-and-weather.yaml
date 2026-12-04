@@ -236,3 +236,13 @@ items:
   author: flame0d
   source_ref: tatoeba:11917295
   review: needs_review
+grammar:
+- id: ko.g.l-geoyeyo
+  body:
+    en: '-(으)ㄹ 거예요 (geoyeyo) is the polite form of -(으)ㄹ 거야. It also makes a guess: 괜찮을 거예요 = it will
+      be fine.'
+    id: '-(으)ㄹ 거예요 (geoyeyo) adalah bentuk sopan dari -(으)ㄹ 거야. Bisa juga untuk menebak: 괜찮을 거예요 = pasti
+      akan baik-baik saja.'
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review

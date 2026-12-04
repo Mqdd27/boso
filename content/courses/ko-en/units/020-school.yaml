@@ -257,3 +257,13 @@ items:
   author: intertime
   source_ref: tatoeba:11104771
   review: needs_review
+grammar:
+- id: ko.g.neun-geot
+  body:
+    en: Verb stem + -는 것 (-neun geot) turns a verb into a noun, like "-ing". 가르치는 것 (gareuchineun geot)
+      = teaching. 할 일 (hal il) = work to do.
+    id: Kata kerja + -는 것 (-neun geot) mengubah kata kerja jadi kata benda. 가르치는 것 (gareuchineun geot)
+      = mengajar. 할 일 (hal il) = pekerjaan yang harus dilakukan.
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review

@@ -203,3 +203,11 @@ items:
   license: CC BY-SA 2.0 KR
   source_ref: krdict:34873#1/1
   review: needs_review
+grammar:
+- id: ko.g.jung
+  body:
+    en: 중 (jung) means "among" or "out of". 둘 중 하나 (dul jung hana) = one of the two.
+    id: 중 (jung) berarti "di antara". 둘 중 하나 (dul jung hana) = salah satu dari dua.
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review

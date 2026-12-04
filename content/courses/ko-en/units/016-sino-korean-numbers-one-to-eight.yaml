@@ -209,3 +209,13 @@ items:
   author: Eunhee
   source_ref: tatoeba:11110296
   review: needs_review
+grammar:
+- id: ko.g.bun
+  body:
+    en: 분 (bun) is a polite word for "person". 이분 (ibun) = this person, used for someone you introduce
+      with respect.
+    id: 분 (bun) adalah kata sopan untuk "orang". 이분 (ibun) = orang ini, dipakai untuk memperkenalkan seseorang
+      dengan hormat.
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review

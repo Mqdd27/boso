@@ -262,3 +262,13 @@ items:
   author: Sudajaengi
   source_ref: tatoeba:911187
   review: needs_review
+grammar:
+- id: ko.g.deon-chamida
+  body:
+    en: Verb stem + -던 참이야 (-deon chamiya) means "I was just doing it (right then)". 격려하던 참이야 = I was
+      just encouraging (him).
+    id: Kata kerja + -던 참이야 (-deon chamiya) berarti "saya baru saja sedang melakukannya". 격려하던 참이야 = saya
+      baru saja sedang menyemangati (dia).
+  source: boso
+  license: CC BY-SA 4.0
+  review: needs_review
