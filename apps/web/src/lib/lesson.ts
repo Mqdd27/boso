@@ -3,13 +3,14 @@
 // show the sound itself, so they ask what it is (the gloss) and which tone it has.
 import { decompose, FINALS, INITIALS, similar, VOWELS } from './hangul.js';
 import { oneSyllable } from './pinyin.js';
-import { gloss, type GlossLang, type Item, type Unit } from './types.js';
+import { gloss, type GlossLang, type GrammarNote, type Item, type Unit } from './types.js';
 
 export type Kind = 'meaning' | 'word' | 'listen';
 export const TONES = [1, 2, 3, 4, 5];
 export type Tiles = { initial: string[]; vowel: string[]; final: string[] }; // final: [] = none
 export type Exercise =
 	| { kind: 'intro'; item: Item }
+	| { kind: 'tip'; note: GrammarNote } // a unit's grammar note, before its sentences
 	| { kind: Kind; item: Item; options: Item[] }
 	| { kind: 'match'; items: Item[]; right: Item[] }
 	| { kind: 'build'; item: Item; listen: boolean; tiles: Tiles }
@@ -287,6 +288,7 @@ export function generateLesson(input: LessonInput): Exercise[] {
 			.sort((a, b) => weakness(b) - weakness(a))
 			.slice(0, SENTENCES_PER_LESSON);
 		const glossKey = (i: Item) => gloss(i, lang);
+		for (const note of picked.length ? (unit.grammar ?? []) : []) out.push({ kind: 'tip', note });
 		picked.forEach((item, n) => {
 			const others = distractors(item, sentencePool, glossKey, rand);
 			const mode = n % 3 === 1 && others.length ? 'meaning' : 'arrange';

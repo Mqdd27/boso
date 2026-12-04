@@ -31,6 +31,16 @@ export type Unit = {
 	level: string;
 	kind?: 'vocab' | 'script';
 	items: Item[];
+	grammar?: GrammarNote[];
+};
+
+export type GrammarNote = {
+	id: string;
+	body: Localized;
+	source?: string;
+	license?: string;
+	author?: string;
+	review: Item['review'];
 };
 
 export type CourseMeta = {

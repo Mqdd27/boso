@@ -103,6 +103,7 @@
 	"section_hangul_hint": "Mulai dari sini: belajar membaca huruf Korea. Tidak wajib, tapi membantu.",
 	"unit_letters": "{count} huruf",
 	"new_letter": "Huruf baru",
+	"grammar_tip": "Tips tata bahasa",
 	"prompt_sound": "Apa bunyinya?",
 	"prompt_letter": "Pilih huruf untuk bunyi ini",
 	"prompt_listen_letter": "Mana yang kamu dengar?",

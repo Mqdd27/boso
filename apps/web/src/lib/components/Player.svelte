@@ -143,7 +143,8 @@
 	}
 
 	function check() {
-		if (!ex || ex.kind === 'intro' || ex.kind === 'match' || !answered || checked) return;
+		if (!ex || ex.kind === 'intro' || ex.kind === 'tip' || ex.kind === 'match') return;
+		if (!answered || checked) return;
 		checked = true;
 		grade(correct, [ex.item.id]);
 	}
@@ -183,7 +184,9 @@
 	}
 
 	const canContinue = $derived(
-		ex?.kind === 'intro' || (ex?.kind === 'match' ? matchMistakes !== null : checked)
+		ex?.kind === 'intro' ||
+			ex?.kind === 'tip' ||
+			(ex?.kind === 'match' ? matchMistakes !== null : checked)
 	);
 
 	function onkeydown(e: KeyboardEvent) {
@@ -215,7 +218,7 @@
 	const headline = (ok: boolean) => (ok ? praise : miss)[index % (ok ? 4 : 3)]();
 	const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 	const sheet = $derived(
-		(checked && ex && ex.kind !== 'intro' && ex.kind !== 'match') ||
+		(checked && ex && ex.kind !== 'intro' && ex.kind !== 'tip' && ex.kind !== 'match') ||
 			(ex?.kind === 'match' && matchMistakes !== null)
 	);
 	const sheetOk = $derived(ex?.kind === 'match' ? !matchMistakes?.size : correct);
@@ -343,6 +346,14 @@
 				roman={roman || script}
 				onlisten={audible(ex.item) ? (rate?: number) => say(ex.item, rate) : undefined}
 			/>
+		{:else if ex.kind === 'tip'}
+			<div class="flex flex-col items-center gap-4 py-4 text-center" data-testid="tip">
+				<p class="label rounded-full bg-purple-soft px-3 py-1 text-purple-ink">{m.grammar_tip()}</p>
+				<div class="card flex w-full max-w-sm flex-col items-center gap-3 px-6 py-8">
+					<p class="text-xl leading-relaxed font-bold">{localized(ex.note.body, lang)}</p>
+					<Badge item={ex.note} />
+				</div>
+			</div>
 		{:else if ex.kind === 'match'}
 			<h2 class="mb-5 text-2xl font-extrabold">
 				{script ? m.prompt_match_sound() : m.prompt_match()}
@@ -508,7 +519,7 @@
 						{#if ex.kind === 'match'}
 							<p class="text-xl font-black">{headline(sheetOk)}</p>
 							<p class="font-semibold">{sheetOk ? m.match_done() : m.match_mistakes()}</p>
-						{:else}
+						{:else if 'item' in ex}
 							<p class="text-xl font-black">{headline(correct)}</p>
 							{#if !correct}
 								<p class="font-bold">{m.correct_answer()}</p>

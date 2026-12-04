@@ -103,6 +103,7 @@
 	"section_hangul_hint": "Start here: learn to read Korean letters. Optional, but it helps.",
 	"unit_letters": "{count} characters",
 	"new_letter": "New letter",
+	"grammar_tip": "Grammar tip",
 	"prompt_sound": "What sound is this?",
 	"prompt_letter": "Pick the letter for this sound",
 	"prompt_listen_letter": "Which one do you hear?",

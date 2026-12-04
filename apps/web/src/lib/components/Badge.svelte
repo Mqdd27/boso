@@ -3,7 +3,7 @@
 	import { showReview } from '#lib/settings.svelte.js';
 	import type { Item } from '#lib/types.js';
 
-	let { item }: { item: Item } = $props();
+	let { item }: { item: Pick<Item, 'review'> } = $props();
 </script>
 
 {#if item.review === 'needs_review' && showReview()}

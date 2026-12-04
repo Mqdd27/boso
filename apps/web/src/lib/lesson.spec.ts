@@ -36,11 +36,12 @@ describe('generateLesson', () => {
 			it(`lesson ${lesson} (${lang}): answer always offered, no duplicate glosses or texts`, () => {
 				for (let seed = 0; seed < 50; seed++) {
 					const exercises = generateLesson({ ...base, unit: family, lesson, seed, lang });
-					const graded = exercises.filter((e) => e.kind !== 'intro');
+					const graded = exercises.filter((e) => e.kind !== 'intro' && e.kind !== 'tip');
 					expect(graded.length).toBe(LESSON_SIZE);
 					for (const e of exercises) {
 						if (
 							e.kind === 'intro' ||
+							e.kind === 'tip' ||
 							e.kind === 'build' ||
 							e.kind === 'arrange' ||
 							e.kind === 'tone'
@@ -128,7 +129,9 @@ describe('requeue + xp', () => {
 describe('script units', () => {
 	const script = { ...base, earlier: [vowels, consonants], unit: blocks };
 	const graded = (seed: number, lesson: 1 | 2 = 1) =>
-		generateLesson({ ...script, seed, lesson }).filter((e) => e.kind !== 'intro');
+		generateLesson({ ...script, seed, lesson }).filter(
+			(e) => e.kind !== 'intro' && e.kind !== 'tip'
+		);
 
 	it('is deterministic for a seed', () => {
 		expect(graded(3)).toEqual(graded(3));
@@ -188,7 +191,7 @@ describe('sentences', () => {
 	it('come only in lesson 2, at the end, deterministically, within the lesson size', () => {
 		expect(lesson2(1, 1).some((e) => 'item' in e && e.item.type === 'sentence')).toBe(false);
 		for (let seed = 0; seed < 30; seed++) {
-			const graded = lesson2(seed).filter((e) => e.kind !== 'intro');
+			const graded = lesson2(seed).filter((e) => e.kind !== 'intro' && e.kind !== 'tip');
 			expect(graded).toHaveLength(LESSON_SIZE);
 			const tail = graded.slice(-sentences.length);
 			expect(tail.every((e) => e.kind !== 'match' && e.item.type === 'sentence')).toBe(true);
@@ -251,6 +254,18 @@ describe('sentences', () => {
 			});
 			expect(again.some((e) => e.kind === 'intro' && e.item.id.includes('.hint.'))).toBe(false);
 		}
+	});
+
+	it("show the unit's grammar tips right before its sentences, in lesson 2 only", () => {
+		const note = { id: 'ko.g.yo', body: { en: '-요 is polite.' }, review: 'needs_review' as const };
+		const unit = { ...greetings, grammar: [note] };
+		const lesson = (n: 1 | 2) => generateLesson({ ...base, earlier: [], unit, lesson: n, seed: 3 });
+		expect(lesson(1).some((e) => e.kind === 'tip')).toBe(false);
+		const l2 = lesson(2);
+		const at = l2.findIndex((e) => e.kind === 'tip');
+		expect(l2[at]).toEqual({ kind: 'tip', note });
+		const firstSentence = l2.findIndex((e) => 'item' in e && e.item.type === 'sentence');
+		expect(at).toBeLessThan(firstSentence);
 	});
 
 	it('meaning options are sentences with different glosses', () => {
